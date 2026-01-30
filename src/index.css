@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Temple-inspired devotional palette */
+    --background: 35 30% 97%;
+    --foreground: 20 30% 15%;
+
+    --card: 35 25% 95%;
+    --card-foreground: 20 30% 15%;
+
+    --popover: 35 30% 97%;
+    --popover-foreground: 20 30% 15%;
+
+    /* Deep temple brown */
+    --primary: 16 35% 30%;
+    --primary-foreground: 35 30% 97%;
+
+    /* Soft cream beige */
+    --secondary: 35 25% 90%;
+    --secondary-foreground: 20 30% 20%;
+
+    /* Muted surfaces */
+    --muted: 35 20% 92%;
+    --muted-foreground: 20 15% 45%;
+
+    /* Temple gold accent */
+    --accent: 38 60% 50%;
+    --accent-foreground: 20 30% 10%;
+
+    /* Sacred saffron for special elements */
+    --saffron: 25 90% 55%;
+    --saffron-foreground: 0 0% 100%;
+
+    /* Warm terracotta */
+    --terracotta: 15 50% 45%;
+    --terracotta-foreground: 35 30% 97%;
+
+    /* Deep maroon for emphasis */
+    --maroon: 350 50% 30%;
+    --maroon-foreground: 35 30% 97%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 88%;
+    --ring: 38 60% 50%;
+
+    --radius: 0.75rem;
+
+    /* Devotional gradients */
+    --gradient-temple: linear-gradient(135deg, hsl(16 35% 30%), hsl(350 50% 30%));
+    --gradient-gold: linear-gradient(135deg, hsl(38 60% 55%), hsl(30 70% 45%));
+    --gradient-saffron: linear-gradient(135deg, hsl(25 90% 55%), hsl(15 80% 50%));
+    --gradient-sacred: linear-gradient(180deg, hsl(35 30% 97%) 0%, hsl(35 25% 92%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 2px 8px hsl(20 30% 15% / 0.08);
+    --shadow-card: 0 4px 16px hsl(20 30% 15% / 0.1);
+    --shadow-elevated: 0 8px 32px hsl(20 30% 15% / 0.15);
+    --shadow-gold: 0 4px 20px hsl(38 60% 50% / 0.3);
+
+    --sidebar-background: 35 25% 95%;
+    --sidebar-foreground: 20 30% 20%;
+    --sidebar-primary: 16 35% 30%;
+    --sidebar-primary-foreground: 35 30% 97%;
+    --sidebar-accent: 38 60% 50%;
+    --sidebar-accent-foreground: 20 30% 10%;
+    --sidebar-border: 35 20% 85%;
+    --sidebar-ring: 38 60% 50%;
+  }
+
+  .dark {
+    --background: 20 25% 10%;
+    --foreground: 35 25% 92%;
+
+    --card: 20 25% 14%;
+    --card-foreground: 35 25% 92%;
+
+    --popover: 20 25% 12%;
+    --popover-foreground: 35 25% 92%;
+
+    --primary: 38 55% 55%;
+    --primary-foreground: 20 30% 10%;
+
+    --secondary: 20 20% 18%;
+    --secondary-foreground: 35 25% 90%;
+
+    --muted: 20 20% 20%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 38 60% 50%;
+    --accent-foreground: 20 30% 10%;
+
+    --saffron: 25 85% 60%;
+    --saffron-foreground: 20 30% 10%;
+
+    --terracotta: 15 45% 50%;
+    --terracotta-foreground: 35 30% 97%;
+
+    --maroon: 350 45% 40%;
+    --maroon-foreground: 35 30% 97%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 20 20% 22%;
+    --input: 20 20% 22%;
+    --ring: 38 60% 50%;
+
+    --sidebar-background: 20 25% 12%;
+    --sidebar-foreground: 35 25% 92%;
+    --sidebar-primary: 38 55% 55%;
+    --sidebar-primary-foreground: 20 30% 10%;
+    --sidebar-accent: 20 20% 20%;
+    --sidebar-accent-foreground: 35 25% 92%;
+    --sidebar-border: 20 20% 22%;
+    --sidebar-ring: 38 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Serif', serif;
+  }
+}
+
+@layer components {
+  .temple-card {
+    @apply bg-card rounded-xl shadow-[var(--shadow-card)] border border-border/50 overflow-hidden transition-all duration-300;
+  }
+
+  .temple-card:hover {
+    @apply shadow-[var(--shadow-elevated)] -translate-y-1;
+  }
+
+  .sacred-gradient {
+    background: var(--gradient-temple);
+  }
+
+  .gold-gradient {
+    background: var(--gradient-gold);
+  }
+
+  .saffron-gradient {
+    background: var(--gradient-saffron);
+  }
+
+  .devotional-text {
+    @apply text-primary font-serif;
+  }
+
+  .om-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a574' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .lotus-divider {
+    @apply flex items-center justify-center gap-4 my-6;
+  }
+
+  .lotus-divider::before,
+  .lotus-divider::after {
+    content: '';
+    @apply h-px flex-1 bg-gradient-to-r from-transparent via-border to-transparent;
+  }
+
+  .sacred-button {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+
+  .sacred-button::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-accent/20 to-transparent opacity-0 transition-opacity duration-300;
+  }
+
+  .sacred-button:hover::before {
+    @apply opacity-100;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 5px hsl(38 60% 50% / 0.3); }
+    to { box-shadow: 0 0 20px hsl(38 60% 50% / 0.6); }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background: linear-gradient(90deg, transparent, hsl(38 60% 50% / 0.2), transparent);
+    background-size: 200% 100%;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
+
+/* Mobile-first scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+/* Safe area insets for mobile */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
